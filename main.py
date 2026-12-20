@@ -8,13 +8,20 @@ LINE = (
 )
 
 
+def checked_line():
+    """Return the entry line after checking the gate's rules locally."""
+    line = " ".join(LINE.split())
+    if not 1 <= len(line) <= 120:
+        raise ValueError("the entry must fit the 120-character cap")
+    return line
+
+
 def main():
-    line = LINE.strip()
-    assert "\n" not in line, "the entry must be exactly one line"
-    assert 1 <= len(line) <= 120, "the entry must fit the 120-character cap"
+    line = checked_line()
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(line)
+    print(line)
 
 
 if __name__ == "__main__":
